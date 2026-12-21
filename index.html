@@ -868,7 +868,7 @@ function start3D(){try{
   return true}catch(e){console.warn('3D unavailable, using 2D fallback',e);return false}}
 function initBG(){const ok=()=>{try{const c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl')||c.getContext('experimental-webgl')))}catch(e){return false}};
   if(!ok()){start2D();return}
-  const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.async=true;
+  const s=document.createElement('script');s.src='vendor/three.min.js';s.async=true;
   let done=false;const fb=setTimeout(()=>{if(!done){done=true;start2D()}},6000);
   s.onload=()=>{if(done)return;done=true;clearTimeout(fb);if(!(window.THREE&&start3D()))start2D()};
   s.onerror=()=>{if(done)return;done=true;clearTimeout(fb);start2D()};document.head.appendChild(s)}
