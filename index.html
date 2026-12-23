@@ -568,7 +568,7 @@ footer a:hover{color:var(--gold);text-decoration:underline}
   <div class="wrap">
     <div class="sec-head"><span class="kick">Insert Coin</span><h2>The 70s Arcade</h2><p>Three groovy games: Record Breaker, Groove Invaders and Name That Groove. Your best scores are saved on this device.</p></div>
     <div class="arcade">
-      <div class="game-pick" role="tablist">
+      <div class="game-pick" role="group" aria-label="Pick a game">
         <button class="gp on" data-game="g-break"><span class="e">💿</span><span><b>Record Breaker</b><small>Best: <span id="bestBreak">0</span></small></span></button>
         <button class="gp" data-game="g-inv"><span class="e">🪩</span><span><b>Groove Invaders</b><small>Best: <span id="bestInv">0</span></small></span></button>
         <button class="gp" data-game="g-quiz"><span class="e">🎤</span><span><b>Name That Groove</b><small>Best: <span id="bestQuiz">0</span>/10</small></span></button>
@@ -663,10 +663,11 @@ footer a:hover{color:var(--gold);text-decoration:underline}
               <div><label for="lName">Last name</label><input id="lName" autocomplete="family-name" maxlength="40"></div>
             </div>
             <div><label for="email">Email</label><input id="email" type="email" autocomplete="email" maxlength="80" inputmode="email"></div>
-            <div><label>Join the mailing list?</label><div class="f-toggle" id="listToggle"><button type="button" data-v="Yes" class="sel">👍 Yes, groovy!</button><button type="button" data-v="No">No thanks</button></div></div>
+            <div><label>Join the mailing list?</label><div class="f-toggle" id="listToggle"><button type="button" data-v="Yes">👍 Yes, groovy!</button><button type="button" data-v="No" class="sel">No thanks</button></div></div>
           </div>
           <div class="f-err" id="err6"></div>
           <div class="f-next"><button type="button" class="btn btn-hot" id="sendBtn">🎶 Send My Request</button></div>
+          <p class="f-sub" style="margin-top:14px">Your name, email and request are sent by email to That 70's Channel through FormSubmit (formsubmit.co) so the studio can read it on air.</p>
         </div>
         <div class="f-step" data-step="7">
           <div class="result">
@@ -1092,7 +1093,7 @@ const PERS={
  'Singer-Songwriter':['🎹','Coffeehouse Poet','You listen to the lyrics. Every song is a story, and you know them all by heart.'],
  'One-Hit Wonders':['⭐','Crate Digger Supreme','You remember the songs everyone else forgot, and you sing every word of them.']
 };
-const F={vibe:'',crew:'',scene:'',song:'',artist:'',other:false,list:'Yes'};let step=1;const TOTAL=6;
+const F={vibe:'',crew:'',scene:'',song:'',artist:'',other:false,list:'No'};let step=1;const TOTAL=6;
 function goStep(n,dir=1){const cur=$('.f-step.on');const nx=$('.f-step[data-step="'+n+'"]');if(!nx||cur===nx)return;cur.classList.remove('on');if(dir>0){cur.classList.add('out');setTimeout(()=>cur.classList.remove('out'),460)}nx.classList.add('on');step=n;
   $('#fBar').style.width=(Math.min(n,TOTAL)/TOTAL*100)+'%';$('#fCount').textContent=n>TOTAL?'Done!':(n+' / '+TOTAL);$('#fBack').style.visibility=(n>1&&n<=TOTAL)?'visible':'hidden';Sfx.whoosh();
   const fn=$('#funnel').getBoundingClientRect();if(fn.top<0)$('#funnel').scrollIntoView({behavior:'smooth',block:'start'})}
